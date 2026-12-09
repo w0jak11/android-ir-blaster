@@ -125,6 +125,12 @@ void main() {
     );
     await tester.pumpWidget(app(RemoteView(remote: remote)));
     await tester.pumpAndSettle();
+    final context = tester.element(find.byType(RemoteView));
+    final routeFocus = FocusScope.of(context);
+    routeFocus.requestScopeFocus();
+    await tester.pump();
+    expect(routeFocus.hasPrimaryFocus, isTrue);
+
     await tester.sendKeyEvent(LogicalKeyboardKey.keyB);
     expect(sends, 0);
 
@@ -136,7 +142,6 @@ void main() {
     await tester.pumpAndSettle();
     expect(sends, 1);
 
-    final context = tester.element(find.byType(RemoteView));
     showDialog<void>(
       context: context,
       builder: (_) => const AlertDialog(title: Text('Dialog')),

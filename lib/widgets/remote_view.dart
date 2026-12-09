@@ -88,6 +88,7 @@ class RemoteViewState extends State<RemoteView> {
   void initState() {
     super.initState();
     _remote = widget.remote;
+    FocusManager.instance.addEarlyKeyEventHandler(_handleRemoteKey);
     _rotate180 = _orientation.flipped;
     _highlightButtonId = widget.initialFocusButtonId?.trim();
     _display.addListener(_handleDisplayPrefsChanged);
@@ -165,6 +166,7 @@ class RemoteViewState extends State<RemoteView> {
 
   @override
   void dispose() {
+    FocusManager.instance.removeEarlyKeyEventHandler(_handleRemoteKey);
     _highlightTimer?.cancel();
     _gridScrollController.dispose();
     _display.removeListener(_handleDisplayPrefsChanged);
@@ -317,7 +319,7 @@ class RemoteViewState extends State<RemoteView> {
     }
   }
 
-  KeyEventResult _handleRemoteKey(FocusNode _, KeyEvent event) {
+  KeyEventResult _handleRemoteKey(KeyEvent event) {
     if (_reorderMode || ModalRoute.of(context)?.isCurrent != true) {
       return KeyEventResult.ignored;
     }
@@ -1676,14 +1678,7 @@ class RemoteViewState extends State<RemoteView> {
   }
 
   @override
-  Widget build(BuildContext context) => Focus(
-        autofocus: true,
-        skipTraversal: true,
-        onKeyEvent: _handleRemoteKey,
-        child: _buildRemoteScaffold(context),
-      );
-
-  Widget _buildRemoteScaffold(BuildContext context) {
+  Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
 
