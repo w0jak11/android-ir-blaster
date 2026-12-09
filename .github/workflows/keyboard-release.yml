@@ -68,7 +68,7 @@ jobs:
           keyPassword=$key_password
           PROPERTIES
       - name: Build optimized release APKs
-        run: flutter build apk --release --split-per-abi --no-pub
+        run: flutter build apk --release --split-per-abi --no-tree-shake-icons --no-pub
       - name: Verify APK signatures, ABIs and release manifests
         run: |
           build_tools="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n 1)"
