@@ -1,3 +1,5 @@
+import 'dart:ui' show KeyEventDeviceType;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -18,6 +20,21 @@ const power = IRButton(
 );
 const volume = IRButton(id: 'volume', image: 'Volume', isImage: false);
 final binding = (usbHidUsage: PhysicalKeyboardKey.keyA.usbHidUsage, label: 'a');
+
+void pressDirectionalKey() {
+  const event = KeyDownEvent(
+    physicalKey: PhysicalKeyboardKey.arrowUp,
+    logicalKey: LogicalKeyboardKey.arrowUp,
+    timeStamp: Duration.zero,
+    deviceType: KeyEventDeviceType.directionalPad,
+  );
+  // The widget tester's key simulation always uses the keyboard device type.
+  // ignore: deprecated_member_use
+  ServicesBinding.instance.keyEventManager.keyMessageHandler!(
+    // ignore: deprecated_member_use
+    const KeyMessage([event], null),
+  );
+}
 
 Widget app(Widget child) => MaterialApp(
       localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -63,6 +80,18 @@ void main() {
     await tester.tap(find.text(AppLocalizations.of(context)!.remove));
     await tester.pumpAndSettle();
     expect(buttons.last.keyboardBinding, isNull);
+
+    await tester.tap(find.text('Bind volume'));
+    await tester.pumpAndSettle();
+    FocusManager.instance.primaryFocus?.unfocus();
+    await tester.pump();
+    pressDirectionalKey();
+    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(
+      buttons.last.keyboardBinding?.usbHidUsage,
+      PhysicalKeyboardKey.arrowUp.usbHidUsage,
+    );
   });
 
   testWidgets('remote sends once per press and ignores keys behind dialogs',
@@ -83,7 +112,16 @@ void main() {
 
     final remote = Remote(
       name: 'TV',
-      buttons: [power.copyWith(keyboardBinding: binding)],
+      buttons: [
+        power.copyWith(keyboardBinding: binding),
+        power.copyWith(
+          id: 'arrow',
+          keyboardBinding: (
+            usbHidUsage: PhysicalKeyboardKey.arrowUp.usbHidUsage,
+            label: 'Arrow Up',
+          ),
+        ),
+      ],
     );
     await tester.pumpWidget(app(RemoteView(remote: remote)));
     await tester.pumpAndSettle();
@@ -113,6 +151,10 @@ void main() {
     await tester.sendKeyEvent(logical, physicalKey: physical);
     await tester.pumpAndSettle();
     expect(sends, 2);
+
+    pressDirectionalKey();
+    await tester.pumpAndSettle();
+    expect(sends, 3);
     clearLastAction();
   });
 }

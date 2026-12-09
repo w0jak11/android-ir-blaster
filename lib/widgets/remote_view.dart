@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:io';
-import 'dart:ui' show KeyEventDeviceType;
 
 import 'package:flutter/material.dart';
 import '../sharing/sharing_screen.dart';
@@ -319,9 +318,7 @@ class RemoteViewState extends State<RemoteView> {
   }
 
   KeyEventResult _handleRemoteKey(FocusNode _, KeyEvent event) {
-    if (_reorderMode ||
-        ModalRoute.of(context)?.isCurrent != true ||
-        event.deviceType != KeyEventDeviceType.keyboard) {
+    if (_reorderMode || ModalRoute.of(context)?.isCurrent != true) {
       return KeyEventResult.ignored;
     }
 

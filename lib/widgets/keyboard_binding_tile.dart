@@ -1,5 +1,3 @@
-import 'dart:ui' show KeyEventDeviceType;
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:irblaster_controller/l10n/l10n.dart';
@@ -38,41 +36,8 @@ Future<bool> editKeyboardBinding(
   final String buttonId = button.id;
   final result = await showDialog<({KeyboardBinding? binding})>(
     context: context,
-    builder: (dialogContext) => Focus(
-      autofocus: true,
-      skipTraversal: true,
-      onKeyEvent: (_, event) {
-        if (event is! KeyDownEvent ||
-            event.synthesized ||
-            event.deviceType != KeyEventDeviceType.keyboard) {
-          return KeyEventResult.ignored;
-        }
-        final usage = event.physicalKey.usbHidUsage;
-        if (usage <= 0) return KeyEventResult.ignored;
-        final label = event.logicalKey.keyLabel;
-        final KeyboardBinding binding = (
-          usbHidUsage: usage,
-          label: label.isEmpty ? '0x${usage.toRadixString(16)}' : label,
-        );
-        Navigator.of(dialogContext).pop((binding: binding));
-        return KeyEventResult.handled;
-      },
-      child: AlertDialog(
-        scrollable: true,
-        title: Text(context.l10n.remoteKeyboardKey),
-        content: Text(context.l10n.remotePressKeyboardKey),
-        actions: [
-          if (button.keyboardBinding != null)
-            TextButton(
-              onPressed: () => Navigator.of(dialogContext).pop((binding: null)),
-              child: Text(context.l10n.remove),
-            ),
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(),
-            child: Text(context.l10n.cancel),
-          ),
-        ],
-      ),
+    builder: (_) => _KeyboardBindingDialog(
+      canRemove: button.keyboardBinding != null,
     ),
   );
   if (result == null || !context.mounted) return false;
@@ -93,4 +58,63 @@ Future<bool> editKeyboardBinding(
     }
   }
   return true;
+}
+
+class _KeyboardBindingDialog extends StatefulWidget {
+  const _KeyboardBindingDialog({required this.canRemove});
+
+  final bool canRemove;
+
+  @override
+  State<_KeyboardBindingDialog> createState() => _KeyboardBindingDialogState();
+}
+
+class _KeyboardBindingDialogState extends State<_KeyboardBindingDialog> {
+  @override
+  void initState() {
+    super.initState();
+    FocusManager.instance.addEarlyKeyEventHandler(_captureKey);
+  }
+
+  @override
+  void dispose() {
+    FocusManager.instance.removeEarlyKeyEventHandler(_captureKey);
+    super.dispose();
+  }
+
+  KeyEventResult _captureKey(KeyEvent event) {
+    if (event is! KeyDownEvent ||
+        event.synthesized ||
+        ModalRoute.of(context)?.isCurrent != true) {
+      return KeyEventResult.ignored;
+    }
+
+    final usage = event.physicalKey.usbHidUsage;
+    if (usage <= 0) return KeyEventResult.ignored;
+    final label = event.logicalKey.keyLabel;
+    final KeyboardBinding binding = (
+      usbHidUsage: usage,
+      label: label.isEmpty ? '0x${usage.toRadixString(16)}' : label,
+    );
+    Navigator.of(context).pop((binding: binding));
+    return KeyEventResult.handled;
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+        scrollable: true,
+        title: Text(context.l10n.remoteKeyboardKey),
+        content: Text(context.l10n.remotePressKeyboardKey),
+        actions: [
+          if (widget.canRemove)
+            TextButton(
+              onPressed: () => Navigator.of(context).pop((binding: null)),
+              child: Text(context.l10n.remove),
+            ),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(context.l10n.cancel),
+          ),
+        ],
+      );
 }
