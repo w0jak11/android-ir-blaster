@@ -56,6 +56,7 @@ class RemoteViewState extends State<RemoteView> {
   bool _rotate180 = false;
   String? _highlightButtonId;
   String? _pressedButtonId;
+  final _keyPressTimers = <String, Timer>{};
   Timer? _highlightTimer;
   final ScrollController _gridScrollController = ScrollController();
 
@@ -156,6 +157,7 @@ class RemoteViewState extends State<RemoteView> {
     super.didUpdateWidget(oldWidget);
     if (!identical(oldWidget.remote, widget.remote)) {
       _remote = widget.remote;
+      if (oldWidget.remote.id != widget.remote.id) _clearKeyPresses();
     }
     if (oldWidget.initialFocusButtonId != widget.initialFocusButtonId) {
       _highlightButtonId = widget.initialFocusButtonId?.trim();
@@ -167,6 +169,7 @@ class RemoteViewState extends State<RemoteView> {
   @override
   void dispose() {
     FocusManager.instance.removeEarlyKeyEventHandler(_handleRemoteKey);
+    _clearKeyPresses();
     _highlightTimer?.cancel();
     _gridScrollController.dispose();
     _display.removeListener(_handleDisplayPrefsChanged);
@@ -263,6 +266,27 @@ class RemoteViewState extends State<RemoteView> {
     setState(() => _pressedButtonId = null);
   }
 
+  bool _isButtonPressed(IRButton button) =>
+      _pressedButtonId == button.id || _keyPressTimers.containsKey(button.id);
+
+  void _showKeyPress(IRButton button) {
+    final id = button.id;
+    // Keep fast key presses visible after the scale animation completes.
+    _keyPressTimers[id]?.cancel();
+    setState(() {
+      _keyPressTimers[id] = Timer(const Duration(milliseconds: 160), () {
+        setState(() => _keyPressTimers.remove(id));
+      });
+    });
+  }
+
+  void _clearKeyPresses() {
+    for (final timer in _keyPressTimers.values) {
+      timer.cancel();
+    }
+    _keyPressTimers.clear();
+  }
+
   Color _interactiveButtonColor(
     Color base,
     ColorScheme cs, {
@@ -328,6 +352,7 @@ class RemoteViewState extends State<RemoteView> {
     for (final button in _remote.buttons) {
       if (button.keyboardBinding?.usbHidUsage != usage) continue;
       if (event is KeyDownEvent && !event.synthesized) {
+        _showKeyPress(button);
         unawaited(_handleButtonPress(button));
       }
       return KeyEventResult.handled;
@@ -1747,7 +1772,10 @@ class RemoteViewState extends State<RemoteView> {
                 _editRemote();
                 return;
               }
-              setState(() => _reorderMode = !_reorderMode);
+              setState(() {
+                _reorderMode = !_reorderMode;
+                _clearKeyPresses();
+              });
               Haptics.selectionClick();
             },
             icon: Icon(_reorderMode
@@ -1820,6 +1848,8 @@ class RemoteViewState extends State<RemoteView> {
           button: button,
           shape: grid.shape,
           selected: _highlightButtonId == button.id || _isLoopingThis(button),
+          pressed: _isButtonPressed(button),
+          onHighlightChanged: (value) => _setPressedButton(button, value),
           onTap: () => _handleButtonPress(button),
           onLongPress: () => _openButtonActions(button),
         );
@@ -1855,7 +1885,7 @@ class RemoteViewState extends State<RemoteView> {
       itemBuilder: (context, index) {
         final IRButton button = _remote.buttons[index];
         final bool highlighted = _highlightButtonId == button.id;
-        final bool pressed = _pressedButtonId == button.id;
+        final bool pressed = _isButtonPressed(button);
         final bool loopingThis = _isLoopingThis(button);
         final String proto = _protocolLabel(button);
         final Color bgColor = _buttonBgColor(button, cardColor);
@@ -2014,7 +2044,7 @@ class RemoteViewState extends State<RemoteView> {
       itemBuilder: (context, index) {
         final IRButton button = _remote.buttons[index];
         final bool highlighted = _highlightButtonId == button.id;
-        final bool pressed = _pressedButtonId == button.id;
+        final bool pressed = _isButtonPressed(button);
         final bool loopingThis = _isLoopingThis(button);
         final bool isRaw = _isRawSignalButton(button);
 

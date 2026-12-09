@@ -15,14 +15,18 @@ class RemoteGridButton extends StatelessWidget {
     required this.shape,
     required this.onTap,
     this.onLongPress,
+    this.onHighlightChanged,
     this.selected = false,
+    this.pressed = false,
   });
 
   final IRButton button;
   final RemoteButtonShape shape;
   final VoidCallback onTap;
   final VoidCallback? onLongPress;
+  final ValueChanged<bool>? onHighlightChanged;
   final bool selected;
+  final bool pressed;
 
   @override
   Widget build(BuildContext context) {
@@ -60,23 +64,33 @@ class RemoteGridButton extends StatelessWidget {
               fit: BoxFit.contain, errorBuilder: (_, __, ___) => fallback);
     }
     final border = remoteGridButtonShape(shape);
+    final background =
+        resolveButtonBackground(bg, cs.primary.withValues(alpha: 0.20));
     return Semantics(
       button: true,
       selected: selected,
       label: label,
-      child: Material(
-        color: resolveButtonBackground(bg, cs.primary.withValues(alpha: 0.20)),
-        shape: selected
-            ? border.copyWith(side: BorderSide(color: cs.tertiary, width: 3))
-            : border,
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          customBorder: border,
-          onTap: onTap,
-          onLongPress: onLongPress,
-          child: Padding(
-              padding: const EdgeInsets.all(8),
-              child: ExcludeSemantics(child: visual)),
+      child: AnimatedScale(
+        scale: pressed ? 0.965 : 1,
+        duration: const Duration(milliseconds: 110),
+        curve: Curves.easeOutCubic,
+        child: Material(
+          color: pressed
+              ? Color.alphaBlend(cs.primary.withValues(alpha: 0.14), background)
+              : background,
+          shape: selected
+              ? border.copyWith(side: BorderSide(color: cs.tertiary, width: 3))
+              : border,
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            customBorder: border,
+            onTap: onTap,
+            onLongPress: onLongPress,
+            onHighlightChanged: onHighlightChanged,
+            child: Padding(
+                padding: const EdgeInsets.all(8),
+                child: ExcludeSemantics(child: visual)),
+          ),
         ),
       ),
     );
