@@ -453,6 +453,8 @@
   "newButton": "Bagong button",
   "newButtonSubtitle": "Gumawa ng isa pang button para sa remote na ito",
   "duplicate": "Gumawa ng kopya",
+  "remoteKeyboardKey": "Pisikal na key",
+  "remotePressKeyboardKey": "Pindutin ang key na gusto mong italaga. Kung nakatalaga na ito sa remote na ito, ililipat ito sa button na ito.",
   "duplicateButtonSubtitle": "Gumawa ng kopya ng button na ito",
   "removeFromDeviceControls": "Alisin sa Mga Kontrol ng Device",
   "addToDeviceControls": "Idagdag sa Mga Kontrol ng Device",

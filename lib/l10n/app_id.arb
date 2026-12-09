@@ -453,6 +453,8 @@
   "newButton": "Tombol baru",
   "newButtonSubtitle": "Buat tombol lain untuk remote ini",
   "duplicate": "Duplikat",
+  "remoteKeyboardKey": "Tombol fisik",
+  "remotePressKeyboardKey": "Tekan tombol fisik yang ingin ditetapkan. Jika sudah digunakan di remote ini, penetapannya akan dipindahkan ke tombol ini.",
   "duplicateButtonSubtitle": "Buat salinan tombol ini",
   "removeFromDeviceControls": "Hapus dari Kontrol Perangkat",
   "addToDeviceControls": "Tambah ke Kontrol Perangkat",

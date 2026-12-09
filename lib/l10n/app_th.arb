@@ -453,6 +453,8 @@
   "newButton": "ปุ่มใหม่",
   "newButtonSubtitle": "สร้างอีกปุ่มสำหรับรีโมตนี้",
   "duplicate": "สร้างสำเนา",
+  "remoteKeyboardKey": "ปุ่มบนแป้นพิมพ์จริง",
+  "remotePressKeyboardKey": "กดปุ่มที่ต้องการกำหนด หากปุ่มนี้ถูกใช้กับรีโมตนี้อยู่แล้ว การกำหนดจะถูกย้ายมาที่ปุ่มนี้",
   "duplicateButtonSubtitle": "สร้างสำเนาของปุ่มนี้",
   "removeFromDeviceControls": "นำออกจากการควบคุมอุปกรณ์",
   "addToDeviceControls": "เพิ่มในการควบคุมอุปกรณ์",

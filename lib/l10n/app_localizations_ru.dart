@@ -1504,6 +1504,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get duplicate => 'Дублировать';
 
   @override
+  String get remoteKeyboardKey => 'Физическая клавиша';
+
+  @override
+  String get remotePressKeyboardKey => 'Нажмите клавишу для назначения. Если она уже используется в этом пульте, привязка будет перенесена на эту кнопку.';
+
+  @override
   String get duplicateButtonSubtitle => 'Создать копию этой кнопки';
 
   @override

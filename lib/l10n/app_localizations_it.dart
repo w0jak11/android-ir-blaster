@@ -1512,6 +1512,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get duplicate => 'Duplica';
 
   @override
+  String get remoteKeyboardKey => 'Tasto fisico';
+
+  @override
+  String get remotePressKeyboardKey => 'Premi il tasto da assegnare. Se è già assegnato su questo telecomando, verrà associato a questo pulsante.';
+
+  @override
   String get duplicateButtonSubtitle => 'Crea una copia di questo pulsante';
 
   @override

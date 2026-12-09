@@ -1507,6 +1507,12 @@ class AppLocalizationsPl extends AppLocalizations {
   String get duplicate => 'Duplikuj';
 
   @override
+  String get remoteKeyboardKey => 'Klawisz fizyczny';
+
+  @override
+  String get remotePressKeyboardKey => 'Naciśnij klawisz, który chcesz przypisać. Jeśli jest już używany na tym pilocie, zostanie przypisany do tego przycisku.';
+
+  @override
   String get duplicateButtonSubtitle => 'Utwórz kopię tego przycisku';
 
   @override

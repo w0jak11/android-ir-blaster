@@ -453,6 +453,8 @@
   "newButton": "Нова кнопка",
   "newButtonSubtitle": "Створити ще одну кнопку для цього пульта",
   "duplicate": "Дублювати",
+  "remoteKeyboardKey": "Фізична клавіша",
+  "remotePressKeyboardKey": "Натисніть клавішу для призначення. Якщо її вже призначено на цьому пульті, прив’язку буде перенесено на цю кнопку.",
   "duplicateButtonSubtitle": "Створити копію цієї кнопки",
   "removeFromDeviceControls": "Видалити з елементів керування пристроєм",
   "addToDeviceControls": "Додати до елементів керування пристроєм",

@@ -1514,6 +1514,12 @@ class AppLocalizationsNl extends AppLocalizations {
   String get duplicate => 'Dupliceren';
 
   @override
+  String get remoteKeyboardKey => 'Fysieke toets';
+
+  @override
+  String get remotePressKeyboardKey => 'Druk op de toets die je wilt toewijzen. Als deze op deze afstandsbediening al in gebruik is, wordt die aan deze knop toegewezen.';
+
+  @override
   String get duplicateButtonSubtitle => 'Maak een kopie van deze knop';
 
   @override

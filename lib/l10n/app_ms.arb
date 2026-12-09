@@ -453,6 +453,8 @@
   "newButton": "Butang baharu",
   "newButtonSubtitle": "Buat satu lagi butang untuk alat kawalan jauh ini",
   "duplicate": "Gandakan",
+  "remoteKeyboardKey": "Kekunci fizikal",
+  "remotePressKeyboardKey": "Tekan kekunci yang ingin ditetapkan. Jika kekunci itu sudah digunakan pada alat kawalan ini, ia akan dipindahkan ke butang ini.",
   "duplicateButtonSubtitle": "Buat salinan butang ini",
   "removeFromDeviceControls": "Hapus dari Kawalan Peranti",
   "addToDeviceControls": "Tambah ke Kawalan Peranti",

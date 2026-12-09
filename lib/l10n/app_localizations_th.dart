@@ -1454,6 +1454,12 @@ class AppLocalizationsTh extends AppLocalizations {
   String get duplicate => 'สร้างสำเนา';
 
   @override
+  String get remoteKeyboardKey => 'ปุ่มบนแป้นพิมพ์จริง';
+
+  @override
+  String get remotePressKeyboardKey => 'กดปุ่มที่ต้องการกำหนด หากปุ่มนี้ถูกใช้กับรีโมตนี้อยู่แล้ว การกำหนดจะถูกย้ายมาที่ปุ่มนี้';
+
+  @override
   String get duplicateButtonSubtitle => 'สร้างสำเนาของปุ่มนี้';
 
   @override

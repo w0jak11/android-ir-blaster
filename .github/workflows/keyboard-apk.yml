@@ -1,0 +1,36 @@
+name: Keyboard APK
+
+on:
+  push:
+    branches:
+      - build/keyboard-apk
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.44.4'
+          channel: stable
+      - name: Generate IR database
+        run: python3 tools/build_ir_db.py
+      - name: Resolve packages
+        run: flutter pub get
+      - name: Build ARM64 debug APK
+        run: flutter build apk --debug --target-platform android-arm64 --no-pub
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ir-blaster-keyboard-arm64-debug
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+      - name: Test keyboard bindings
+        run: flutter test test/remote_keyboard_binding_test.dart test/localization_catalog_test.dart

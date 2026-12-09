@@ -453,6 +453,8 @@
   "newButton": "新建按钮",
   "newButtonSubtitle": "为此遥控器创建另一个按钮",
   "duplicate": "复制",
+  "remoteKeyboardKey": "实体按键",
+  "remotePressKeyboardKey": "按下要分配的按键。如果此遥控器已使用该键，它将改为控制此按钮。",
   "duplicateButtonSubtitle": "创建此按钮的副本",
   "removeFromDeviceControls": "从设备控制中移除",
   "addToDeviceControls": "添加到设备控制",

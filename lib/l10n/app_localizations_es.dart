@@ -1505,6 +1505,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get duplicate => 'Duplicar';
 
   @override
+  String get remoteKeyboardKey => 'Tecla física';
+
+  @override
+  String get remotePressKeyboardKey => 'Pulsa la tecla que quieras asignar. Si ya está asignada en este mando, se reasignará a este botón.';
+
+  @override
   String get duplicateButtonSubtitle => 'Crear una copia de este botón';
 
   @override

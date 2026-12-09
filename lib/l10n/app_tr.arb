@@ -453,6 +453,8 @@
   "newButton": "Yeni düğme",
   "newButtonSubtitle": "Bu kumanda için başka bir düğme oluştur",
   "duplicate": "Çoğalt",
+  "remoteKeyboardKey": "Fiziksel tuş",
+  "remotePressKeyboardKey": "Atamak istediğiniz tuşa basın. Tuş bu kumandada zaten atanmışsa atama bu düğmeye taşınır.",
   "duplicateButtonSubtitle": "Bu düğmenin bir kopyasını oluştur",
   "removeFromDeviceControls": "Cihaz Kontrollerinden Kaldır",
   "addToDeviceControls": "Cihaz Kontrollerine ekle",

@@ -1514,6 +1514,12 @@ class AppLocalizationsUk extends AppLocalizations {
   String get duplicate => 'Дублювати';
 
   @override
+  String get remoteKeyboardKey => 'Фізична клавіша';
+
+  @override
+  String get remotePressKeyboardKey => 'Натисніть клавішу для призначення. Якщо її вже призначено на цьому пульті, прив’язку буде перенесено на цю кнопку.';
+
+  @override
   String get duplicateButtonSubtitle => 'Створити копію цієї кнопки';
 
   @override

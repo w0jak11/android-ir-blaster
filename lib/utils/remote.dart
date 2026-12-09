@@ -6,6 +6,8 @@ import 'package:path_provider/path_provider.dart';
 import 'package:uuid/uuid.dart';
 import 'package:irblaster_controller/utils/remote_grid_layout.dart';
 
+typedef KeyboardBinding = ({int usbHidUsage, String label});
+
 class IRButton {
   final String id;
   final int? code;
@@ -21,6 +23,7 @@ class IRButton {
   final String? iconFontPackage;
   final int? iconColor;
   final int? buttonColor;
+  final KeyboardBinding? keyboardBinding;
 
   const IRButton({
     required this.id,
@@ -37,6 +40,7 @@ class IRButton {
     this.iconFontPackage,
     this.iconColor,
     this.buttonColor,
+    this.keyboardBinding,
   });
 
   Map<String, dynamic> toJson() => {
@@ -54,10 +58,18 @@ class IRButton {
         'iconFontPackage': iconFontPackage,
         'iconColor': iconColor,
         'buttonColor': buttonColor,
+        if (keyboardBinding case final binding?)
+          'keyboardBinding': {
+            'usbHidUsage': binding.usbHidUsage,
+            'label': binding.label,
+          },
       };
 
   factory IRButton.fromJson(Map<String, dynamic> json) {
     final pp = json['protocolParams'];
+    final binding = json['keyboardBinding'];
+    final usage = binding is Map ? binding['usbHidUsage'] : null;
+    final label = binding is Map ? binding['label'] : null;
     final rawId = (json['id'] as String?)?.trim();
     return IRButton(
       id: (rawId == null || rawId.isEmpty) ? const Uuid().v4() : rawId,
@@ -76,6 +88,9 @@ class IRButton {
         json['iconFontFamily'] as String?,
       ),
       iconColor: json['iconColor'] is int ? json['iconColor'] as int? : int.tryParse('${json['iconColor'] ?? ''}'),
+      keyboardBinding: usage is int && usage > 0 && label is String
+          ? (usbHidUsage: usage, label: label)
+          : null,
       buttonColor: json['buttonColor'] is int ? json['buttonColor'] as int? : int.tryParse('${json['buttonColor'] ?? ''}'),
     );
   }
@@ -95,6 +110,8 @@ class IRButton {
     String? iconFontPackage,
     int? iconColor,
     int? buttonColor,
+    KeyboardBinding? keyboardBinding,
+    bool clearKeyboardBinding = false,
   }) {
     return IRButton(
       id: id ?? this.id,
@@ -111,6 +128,8 @@ class IRButton {
       iconFontPackage: iconFontPackage ?? this.iconFontPackage,
       iconColor: iconColor ?? this.iconColor,
       buttonColor: buttonColor ?? this.buttonColor,
+      keyboardBinding:
+          clearKeyboardBinding ? null : keyboardBinding ?? this.keyboardBinding,
     );
   }
 }

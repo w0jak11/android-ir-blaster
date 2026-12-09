@@ -1360,6 +1360,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get duplicate => '复制';
 
   @override
+  String get remoteKeyboardKey => '实体按键';
+
+  @override
+  String get remotePressKeyboardKey => '按下要分配的按键。如果此遥控器已使用该键，它将改为控制此按钮。';
+
+  @override
   String get duplicateButtonSubtitle => '创建此按钮的副本';
 
   @override

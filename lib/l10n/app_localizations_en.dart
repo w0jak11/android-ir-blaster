@@ -1490,6 +1490,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get duplicate => 'Duplicate';
 
   @override
+  String get remoteKeyboardKey => 'Physical key';
+
+  @override
+  String get remotePressKeyboardKey => 'Press the key to assign. If it is already assigned on this remote, it will move to this button.';
+
+  @override
   String get duplicateButtonSubtitle => 'Create a copy of this button';
 
   @override

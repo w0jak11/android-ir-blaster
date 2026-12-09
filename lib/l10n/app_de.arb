@@ -463,6 +463,8 @@
   "newButton": "Neue Taste",
   "newButtonSubtitle": "Eine weitere Taste für diese Fernbedienung erstellen",
   "duplicate": "Duplizieren",
+  "remoteKeyboardKey": "Physische Taste",
+  "remotePressKeyboardKey": "Drücke die gewünschte Taste. Ist sie auf dieser Fernbedienung bereits belegt, wird sie dieser Schaltfläche zugewiesen.",
   "duplicateButtonSubtitle": "Eine Kopie dieser Taste erstellen",
   "removeFromDeviceControls": "Aus Gerätesteuerung entfernen",
   "addToDeviceControls": "Zur Gerätesteuerung hinzufügen",

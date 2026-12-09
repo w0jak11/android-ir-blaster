@@ -453,6 +453,8 @@
   "newButton": "زر جديد",
   "newButtonSubtitle": "أنشئ زراً آخر لجهاز التحكم هذا",
   "duplicate": "إنشاء نسخة",
+  "remoteKeyboardKey": "مفتاح فعلي",
+  "remotePressKeyboardKey": "اضغط على المفتاح المطلوب. إذا كان مخصصًا بالفعل في جهاز التحكم هذا، فسيُنقل تخصيصه إلى هذا الزر.",
   "duplicateButtonSubtitle": "أنشئ نسخة من هذا الزر",
   "removeFromDeviceControls": "إزالة من عناصر تحكم الجهاز",
   "addToDeviceControls": "إضافة إلى عناصر تحكم الجهاز",

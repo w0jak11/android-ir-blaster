@@ -458,6 +458,8 @@
   "newButton": "Nouveau bouton",
   "newButtonSubtitle": "Créer un autre bouton pour cette télécommande",
   "duplicate": "Dupliquer",
+  "remoteKeyboardKey": "Touche physique",
+  "remotePressKeyboardKey": "Appuyez sur la touche à attribuer. Si elle est déjà utilisée sur cette télécommande, elle sera réattribuée à ce bouton.",
   "duplicateButtonSubtitle": "Créer une copie de ce bouton",
   "removeFromDeviceControls": "Retirer des contrôles appareil",
   "addToDeviceControls": "Ajouter aux contrôles appareil",

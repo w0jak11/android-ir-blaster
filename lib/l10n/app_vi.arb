@@ -453,6 +453,8 @@
   "newButton": "Nút mới",
   "newButtonSubtitle": "Tạo thêm một nút cho điều khiển này",
   "duplicate": "Nhân bản",
+  "remoteKeyboardKey": "Phím vật lý",
+  "remotePressKeyboardKey": "Nhấn phím muốn gán. Nếu phím đã được gán trên điều khiển này, phím sẽ được chuyển sang nút này.",
   "duplicateButtonSubtitle": "Tạo bản sao của nút này",
   "removeFromDeviceControls": "Xóa khỏi Điều khiển thiết bị",
   "addToDeviceControls": "Thêm vào Điều khiển thiết bị",

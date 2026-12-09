@@ -2973,6 +2973,7 @@ class _CreateButtonState extends State<CreateButton> {
 
       final button = IRButton(
         id: _buttonId,
+        keyboardBinding: widget.button?.keyboardBinding,
         code: parsedHex,
         rawData: rawDataForNec,
         frequency: rawDataForNec != null ? freqForNec : null,
@@ -3005,6 +3006,7 @@ class _CreateButtonState extends State<CreateButton> {
 
       final button = IRButton(
         id: _buttonId,
+        keyboardBinding: widget.button?.keyboardBinding,
         code: null,
         rawData: pronto?.rawDurations ?? rawDataController.text.trim(),
         frequency: freq,
@@ -3064,6 +3066,7 @@ class _CreateButtonState extends State<CreateButton> {
 
       final button = IRButton(
         id: _buttonId,
+        keyboardBinding: widget.button?.keyboardBinding,
         code: null,
         rawData: null,
         frequency: f,

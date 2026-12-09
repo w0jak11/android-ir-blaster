@@ -453,6 +453,8 @@
   "newButton": "زر جديد",
   "newButtonSubtitle": "اعمل زر تاني للريموت ده",
   "duplicate": "عمل نسخة",
+  "remoteKeyboardKey": "مفتاح فعلي",
+  "remotePressKeyboardKey": "اضغط على المفتاح المطلوب. لو كان متعيّن لزر تاني في الريموت ده، هيتنقل للزر ده.",
   "duplicateButtonSubtitle": "اعمل نسخة من الزر ده",
   "removeFromDeviceControls": "إزالة من عناصر تحكم الجهاز",
   "addToDeviceControls": "إضافة إلى عناصر تحكم الجهاز",

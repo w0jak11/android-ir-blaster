@@ -1471,6 +1471,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get duplicate => 'कॉपी बनाएं';
 
   @override
+  String get remoteKeyboardKey => 'भौतिक कुंजी';
+
+  @override
+  String get remotePressKeyboardKey => 'जिस कुंजी को असाइन करना है उसे दबाएँ। अगर वह इस रिमोट पर पहले से असाइन है, तो उसे इस बटन पर स्थानांतरित कर दिया जाएगा।';
+
+  @override
   String get duplicateButtonSubtitle => 'इस बटन की कॉपी बनाएं';
 
   @override

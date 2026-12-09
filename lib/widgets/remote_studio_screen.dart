@@ -10,6 +10,7 @@ import 'package:irblaster_controller/utils/button_label.dart';
 import 'package:irblaster_controller/utils/ir.dart';
 import 'package:irblaster_controller/utils/remote.dart';
 import 'package:irblaster_controller/utils/remote_grid_layout.dart';
+import 'package:irblaster_controller/widgets/keyboard_binding_tile.dart';
 import 'package:irblaster_controller/widgets/learning_mode_screen.dart';
 import 'package:irblaster_controller/widgets/remote_editor/remote_custom_grid.dart';
 import 'package:irblaster_controller/widgets/remote_editor/remote_grid_button.dart';
@@ -200,6 +201,15 @@ class _RemoteStudioScreenState extends State<RemoteStudioScreen> {
               onTap: () {
                 Navigator.of(sheetContext).pop();
                 _editButtonAt(index);
+              },
+            ),
+            KeyboardBindingTile(
+              button: button,
+              onTap: () async {
+                Navigator.of(sheetContext).pop();
+                final changed =
+                    await editKeyboardBinding(context, _draft.buttons, button);
+                if (changed && mounted) setState(() {});
               },
             ),
             ListTile(
