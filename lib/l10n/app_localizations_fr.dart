@@ -1512,6 +1512,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get duplicate => 'Dupliquer';
 
   @override
+  String get remoteKeyboardKey => 'Touche physique';
+
+  @override
+  String get remotePressKeyboardKey => 'Appuyez sur la touche à attribuer. Si elle est déjà utilisée sur cette télécommande, elle sera réattribuée à ce bouton.';
+
+  @override
   String get duplicateButtonSubtitle => 'Créer une copie de ce bouton';
 
   @override

@@ -453,6 +453,8 @@
   "newButton": "नया बटन",
   "newButtonSubtitle": "इस रिमोट के लिए एक और बटन बनाएं",
   "duplicate": "कॉपी बनाएं",
+  "remoteKeyboardKey": "भौतिक कुंजी",
+  "remotePressKeyboardKey": "जिस कुंजी को असाइन करना है उसे दबाएँ। अगर वह इस रिमोट पर पहले से असाइन है, तो उसे इस बटन पर स्थानांतरित कर दिया जाएगा।",
   "duplicateButtonSubtitle": "इस बटन की कॉपी बनाएं",
   "removeFromDeviceControls": "से डिवाइस नियंत्रण हटाएं",
   "addToDeviceControls": "डिवाइस नियंत्रण में जोड़ें",

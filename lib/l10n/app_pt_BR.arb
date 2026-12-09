@@ -453,6 +453,8 @@
   "newButton": "Novo botão",
   "newButtonSubtitle": "Criar outro botão para este controle",
   "duplicate": "Duplicar",
+  "remoteKeyboardKey": "Tecla física",
+  "remotePressKeyboardKey": "Pressione a tecla que deseja atribuir. Se ela já estiver em uso neste controle, será atribuída a este botão.",
   "duplicateButtonSubtitle": "Criar uma cópia deste botão",
   "removeFromDeviceControls": "Remover de controles do dispositivo",
   "addToDeviceControls": "Adicionar a controles do dispositivo",

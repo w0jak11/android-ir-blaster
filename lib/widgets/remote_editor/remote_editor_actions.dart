@@ -34,7 +34,10 @@ class RemoteEditorActions {
   }
 
   static IRButton duplicateButton(IRButton button) {
-    return button.copyWith(id: const Uuid().v4());
+    return button.copyWith(
+      id: const Uuid().v4(),
+      clearKeyboardBinding: true,
+    );
   }
 
   static Future<IRButton?> duplicateAndEditButton(

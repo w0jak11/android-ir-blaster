@@ -1506,6 +1506,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String get duplicate => 'Duplicar';
 
   @override
+  String get remoteKeyboardKey => 'Tecla física';
+
+  @override
+  String get remotePressKeyboardKey => 'Prima a tecla que pretende atribuir. Se já estiver em uso neste comando, será atribuída a este botão.';
+
+  @override
   String get duplicateButtonSubtitle => 'Criar uma cópia deste botão';
 
   @override
@@ -7185,6 +7191,12 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get duplicate => 'Duplicar';
+
+  @override
+  String get remoteKeyboardKey => 'Tecla física';
+
+  @override
+  String get remotePressKeyboardKey => 'Pressione a tecla que deseja atribuir. Se ela já estiver em uso neste controle, será atribuída a este botão.';
 
   @override
   String get duplicateButtonSubtitle => 'Criar uma cópia deste botão';

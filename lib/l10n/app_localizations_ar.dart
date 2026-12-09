@@ -1497,6 +1497,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get duplicate => 'إنشاء نسخة';
 
   @override
+  String get remoteKeyboardKey => 'مفتاح فعلي';
+
+  @override
+  String get remotePressKeyboardKey => 'اضغط على المفتاح المطلوب. إذا كان مخصصًا بالفعل في جهاز التحكم هذا، فسيُنقل تخصيصه إلى هذا الزر.';
+
+  @override
   String get duplicateButtonSubtitle => 'أنشئ نسخة من هذا الزر';
 
   @override
@@ -7100,6 +7106,12 @@ class AppLocalizationsArEg extends AppLocalizationsAr {
 
   @override
   String get duplicate => 'عمل نسخة';
+
+  @override
+  String get remoteKeyboardKey => 'مفتاح فعلي';
+
+  @override
+  String get remotePressKeyboardKey => 'اضغط على المفتاح المطلوب. لو كان متعيّن لزر تاني في الريموت ده، هيتنقل للزر ده.';
 
   @override
   String get duplicateButtonSubtitle => 'اعمل نسخة من الزر ده';

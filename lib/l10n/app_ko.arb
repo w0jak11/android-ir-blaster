@@ -453,6 +453,8 @@
   "newButton": "새 버튼",
   "newButtonSubtitle": "이 리모컨에 사용할 다른 버튼 만들기",
   "duplicate": "복제",
+  "remoteKeyboardKey": "물리 키",
+  "remotePressKeyboardKey": "할당할 키를 누르세요. 이 리모컨에 이미 할당된 키라면 이 버튼으로 옮겨집니다.",
   "duplicateButtonSubtitle": "이 버튼의 복사본 만들기",
   "removeFromDeviceControls": "기기 제어에서 제거",
   "addToDeviceControls": "기기 제어에 추가",

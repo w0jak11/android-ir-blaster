@@ -1476,6 +1476,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get duplicate => 'Çoğalt';
 
   @override
+  String get remoteKeyboardKey => 'Fiziksel tuş';
+
+  @override
+  String get remotePressKeyboardKey => 'Atamak istediğiniz tuşa basın. Tuş bu kumandada zaten atanmışsa atama bu düğmeye taşınır.';
+
+  @override
   String get duplicateButtonSubtitle => 'Bu düğmenin bir kopyasını oluştur';
 
   @override

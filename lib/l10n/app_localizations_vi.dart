@@ -1463,6 +1463,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get duplicate => 'Nhân bản';
 
   @override
+  String get remoteKeyboardKey => 'Phím vật lý';
+
+  @override
+  String get remotePressKeyboardKey => 'Nhấn phím muốn gán. Nếu phím đã được gán trên điều khiển này, phím sẽ được chuyển sang nút này.';
+
+  @override
   String get duplicateButtonSubtitle => 'Tạo bản sao của nút này';
 
   @override

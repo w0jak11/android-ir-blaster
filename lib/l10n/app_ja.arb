@@ -453,6 +453,8 @@
   "newButton": "新しいボタン",
   "newButtonSubtitle": "このリモコンに別のボタンを作成",
   "duplicate": "複製",
+  "remoteKeyboardKey": "物理キー",
+  "remotePressKeyboardKey": "割り当てるキーを押してください。このリモコンですでに使われているキーは、このボタンに再割り当てされます。",
   "duplicateButtonSubtitle": "このボタンの複製を作成",
   "removeFromDeviceControls": "デバイスコントロールから削除",
   "addToDeviceControls": "デバイスコントロールに追加",

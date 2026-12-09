@@ -455,6 +455,8 @@
   "newButton": "Nowy przycisk",
   "newButtonSubtitle": "Utwórz kolejny przycisk dla tego pilota",
   "duplicate": "Duplikuj",
+  "remoteKeyboardKey": "Klawisz fizyczny",
+  "remotePressKeyboardKey": "Naciśnij klawisz, który chcesz przypisać. Jeśli jest już używany na tym pilocie, zostanie przypisany do tego przycisku.",
   "duplicateButtonSubtitle": "Utwórz kopię tego przycisku",
   "removeFromDeviceControls": "Usuń ze sterowania urządzeniem",
   "addToDeviceControls": "Dodaj do sterowania urządzeniem",

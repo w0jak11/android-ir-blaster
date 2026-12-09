@@ -22,7 +22,9 @@ import 'package:irblaster_controller/utils/ir_transmitter_platform.dart';
 import 'package:irblaster_controller/utils/remote.dart';
 import 'package:irblaster_controller/widgets/create_button.dart';
 import 'package:irblaster_controller/widgets/ir_waveform_view.dart';
+import 'package:irblaster_controller/widgets/keyboard_binding_tile.dart';
 import 'package:irblaster_controller/widgets/quick_tile_chooser.dart';
+import 'package:irblaster_controller/widgets/remote_editor/remote_editor_actions.dart';
 import 'package:irblaster_controller/widgets/remote_editor/remote_editor_draft.dart';
 import 'package:irblaster_controller/widgets/remote_editor/remote_custom_grid.dart';
 import 'package:irblaster_controller/widgets/remote_editor/remote_grid_button.dart';
@@ -80,12 +82,13 @@ class RemoteViewState extends State<RemoteView> {
   }
 
   bool get _isLooping => _loopTimer != null;
-  bool _isLoopingThis(IRButton b) => _isLooping && identical(_loopButton, b);
+  bool _isLoopingThis(IRButton b) => _isLooping && _loopButton?.id == b.id;
 
   @override
   void initState() {
     super.initState();
     _remote = widget.remote;
+    FocusManager.instance.addEarlyKeyEventHandler(_handleRemoteKey);
     _rotate180 = _orientation.flipped;
     _highlightButtonId = widget.initialFocusButtonId?.trim();
     _display.addListener(_handleDisplayPrefsChanged);
@@ -163,6 +166,7 @@ class RemoteViewState extends State<RemoteView> {
 
   @override
   void dispose() {
+    FocusManager.instance.removeEarlyKeyEventHandler(_handleRemoteKey);
     _highlightTimer?.cancel();
     _gridScrollController.dispose();
     _display.removeListener(_handleDisplayPrefsChanged);
@@ -313,6 +317,22 @@ class RemoteViewState extends State<RemoteView> {
     } on ArgumentError {
       // The encoder rejected invalid signal parameters, already reported above.
     }
+  }
+
+  KeyEventResult _handleRemoteKey(KeyEvent event) {
+    if (_reorderMode || ModalRoute.of(context)?.isCurrent != true) {
+      return KeyEventResult.ignored;
+    }
+
+    final usage = event.physicalKey.usbHidUsage;
+    for (final button in _remote.buttons) {
+      if (button.keyboardBinding?.usbHidUsage != usage) continue;
+      if (event is KeyDownEvent && !event.synthesized) {
+        unawaited(_handleButtonPress(button));
+      }
+      return KeyEventResult.handled;
+    }
+    return KeyEventResult.ignored;
   }
 
   void _startLoop(IRButton button) {
@@ -1187,6 +1207,7 @@ class RemoteViewState extends State<RemoteView> {
   IRButton _draftBlankButtonFrom(IRButton anchor) {
     return anchor.copyWith(
       id: const Uuid().v4(),
+      clearKeyboardBinding: true,
       image: context.l10n.newButton,
       isImage: false,
       protocol: null,
@@ -1227,7 +1248,7 @@ class RemoteViewState extends State<RemoteView> {
   }
 
   Future<void> _duplicateButton(IRButton b) async {
-    final dup = b.copyWith(id: const Uuid().v4());
+    final dup = RemoteEditorActions.duplicateButton(b);
 
     setState(() {
       final idx = _remote.buttons.indexOf(b);
@@ -1245,7 +1266,7 @@ class RemoteViewState extends State<RemoteView> {
   }
 
   Future<void> _duplicateAndEditButton(IRButton b) async {
-    final dup = b.copyWith(id: const Uuid().v4());
+    final dup = RemoteEditorActions.duplicateButton(b);
     final int idx = _remote.buttons.indexOf(b);
     final int newIdx = (idx >= 0 ? idx + 1 : _remote.buttons.length);
 
@@ -1314,6 +1335,20 @@ class RemoteViewState extends State<RemoteView> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
             content: Text(context.l10n.homeWidgetSetupFailed(e.toString()))),
+      );
+    }
+  }
+
+  Future<void> _editKeyboardBinding(IRButton button) async {
+    final changed = await editKeyboardBinding(context, _remote.buttons, button);
+    if (!changed || !mounted) return;
+    setState(() {});
+    try {
+      await _persistRemote(showNotFoundSnack: true);
+    } on FileSystemException catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('${context.l10n.error} — ${error.message}')),
       );
     }
   }
@@ -1509,6 +1544,14 @@ class RemoteViewState extends State<RemoteView> {
                       onTap: () {
                         Navigator.of(ctx).pop();
                         Future.microtask(() => _editButton(b));
+                      },
+                    ),
+                    KeyboardBindingTile(
+                      button: b,
+                      contentPadding: EdgeInsets.zero,
+                      onTap: () {
+                        Navigator.of(ctx).pop();
+                        Future.microtask(() => _editKeyboardBinding(b));
                       },
                     ),
                     ListTile(

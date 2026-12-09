@@ -161,7 +161,8 @@ class RemoteEditorDraft {
         a.iconFontFamily == b.iconFontFamily &&
         a.iconFontPackage == b.iconFontPackage &&
         a.iconColor == b.iconColor &&
-        a.buttonColor == b.buttonColor;
+        a.buttonColor == b.buttonColor &&
+        a.keyboardBinding == b.keyboardBinding;
   }
 
   static bool _sameProtocolParams(

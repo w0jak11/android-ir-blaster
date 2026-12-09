@@ -1408,6 +1408,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get duplicate => '복제';
 
   @override
+  String get remoteKeyboardKey => '물리 키';
+
+  @override
+  String get remotePressKeyboardKey => '할당할 키를 누르세요. 이 리모컨에 이미 할당된 키라면 이 버튼으로 옮겨집니다.';
+
+  @override
   String get duplicateButtonSubtitle => '이 버튼의 복사본 만들기';
 
   @override

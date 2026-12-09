@@ -29,6 +29,7 @@ import android.provider.Settings
 import android.util.Base64
 import android.util.Log
 import android.view.HapticFeedbackConstants
+import android.view.View
 import androidx.annotation.NonNull
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
@@ -994,11 +995,25 @@ class MainActivity : FlutterActivity() {
     override fun onCreate(savedInstanceState: android.os.Bundle?) {
         WindowCompat.enableEdgeToEdge(window)
         super.onCreate(savedInstanceState)
+        findViewById<View>(FLUTTER_VIEW_ID)?.apply {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                // Flutter highlights individual controls inside this view.
+                defaultFocusHighlightEnabled = false
+            }
+            requestFocus()
+        }
         if (savedInstanceState == null) remoteSharing?.receive(intent)
         handleControlIntent(intent)
         handleQuickTileIntent(intent)
         handleHomeWidgetIntent(intent)
         captureInitialShortcutIntent(intent)
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus && currentFocus == null) {
+            findViewById<View>(FLUTTER_VIEW_ID)?.requestFocus()
+        }
     }
 
     private fun handleControlIntent(intent: Intent?) {

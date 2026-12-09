@@ -1485,6 +1485,12 @@ class AppLocalizationsFil extends AppLocalizations {
   String get duplicate => 'Gumawa ng kopya';
 
   @override
+  String get remoteKeyboardKey => 'Pisikal na key';
+
+  @override
+  String get remotePressKeyboardKey => 'Pindutin ang key na gusto mong italaga. Kung nakatalaga na ito sa remote na ito, ililipat ito sa button na ito.';
+
+  @override
   String get duplicateButtonSubtitle => 'Gumawa ng kopya ng button na ito';
 
   @override

@@ -574,6 +574,8 @@
   "newButton": "New button",
   "newButtonSubtitle": "Create another button for this remote",
   "duplicate": "Duplicate",
+  "remoteKeyboardKey": "Physical key",
+  "remotePressKeyboardKey": "Press the key to assign. If it is already assigned on this remote, it will move to this button.",
   "duplicateButtonSubtitle": "Create a copy of this button",
   "removeFromDeviceControls": "Remove from Device Controls",
   "addToDeviceControls": "Add to Device Controls",

@@ -453,6 +453,8 @@
   "newButton": "Nieuwe knop",
   "newButtonSubtitle": "Maak nog een knop voor deze afstandsbediening",
   "duplicate": "Dupliceren",
+  "remoteKeyboardKey": "Fysieke toets",
+  "remotePressKeyboardKey": "Druk op de toets die je wilt toewijzen. Als deze op deze afstandsbediening al in gebruik is, wordt die aan deze knop toegewezen.",
   "duplicateButtonSubtitle": "Maak een kopie van deze knop",
   "removeFromDeviceControls": "Verwijderen uit apparaatbediening",
   "addToDeviceControls": "Toevoegen aan apparaatbediening",

@@ -1477,6 +1477,12 @@ class AppLocalizationsMs extends AppLocalizations {
   String get duplicate => 'Gandakan';
 
   @override
+  String get remoteKeyboardKey => 'Kekunci fizikal';
+
+  @override
+  String get remotePressKeyboardKey => 'Tekan kekunci yang ingin ditetapkan. Jika kekunci itu sudah digunakan pada alat kawalan ini, ia akan dipindahkan ke butang ini.';
+
+  @override
   String get duplicateButtonSubtitle => 'Buat salinan butang ini';
 
   @override

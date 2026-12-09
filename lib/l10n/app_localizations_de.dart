@@ -1512,6 +1512,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get duplicate => 'Duplizieren';
 
   @override
+  String get remoteKeyboardKey => 'Physische Taste';
+
+  @override
+  String get remotePressKeyboardKey => 'Drücke die gewünschte Taste. Ist sie auf dieser Fernbedienung bereits belegt, wird sie dieser Schaltfläche zugewiesen.';
+
+  @override
   String get duplicateButtonSubtitle => 'Eine Kopie dieser Taste erstellen';
 
   @override

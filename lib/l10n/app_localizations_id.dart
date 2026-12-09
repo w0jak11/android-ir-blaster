@@ -1473,6 +1473,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get duplicate => 'Duplikat';
 
   @override
+  String get remoteKeyboardKey => 'Tombol fisik';
+
+  @override
+  String get remotePressKeyboardKey => 'Tekan tombol fisik yang ingin ditetapkan. Jika sudah digunakan di remote ini, penetapannya akan dipindahkan ke tombol ini.';
+
+  @override
   String get duplicateButtonSubtitle => 'Buat salinan tombol ini';
 
   @override

@@ -2688,6 +2688,18 @@ abstract class AppLocalizations {
   /// **'Duplicate'**
   String get duplicate;
 
+  /// No description provided for @remoteKeyboardKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Physical key'**
+  String get remoteKeyboardKey;
+
+  /// No description provided for @remotePressKeyboardKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Press the key to assign. If it is already assigned on this remote, it will move to this button.'**
+  String get remotePressKeyboardKey;
+
   /// No description provided for @duplicateButtonSubtitle.
   ///
   /// In en, this message translates to:

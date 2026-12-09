@@ -1401,6 +1401,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get duplicate => '複製';
 
   @override
+  String get remoteKeyboardKey => '物理キー';
+
+  @override
+  String get remotePressKeyboardKey => '割り当てるキーを押してください。このリモコンですでに使われているキーは、このボタンに再割り当てされます。';
+
+  @override
   String get duplicateButtonSubtitle => 'このボタンの複製を作成';
 
   @override

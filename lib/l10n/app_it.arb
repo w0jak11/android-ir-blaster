@@ -453,6 +453,8 @@
   "newButton": "Nuovo pulsante",
   "newButtonSubtitle": "Crea un altro pulsante per questo telecomando",
   "duplicate": "Duplica",
+  "remoteKeyboardKey": "Tasto fisico",
+  "remotePressKeyboardKey": "Premi il tasto da assegnare. Se è già assegnato su questo telecomando, verrà associato a questo pulsante.",
   "duplicateButtonSubtitle": "Crea una copia di questo pulsante",
   "removeFromDeviceControls": "Rimuovi dai controlli dispositivo",
   "addToDeviceControls": "Aggiungi ai controlli dispositivo",
