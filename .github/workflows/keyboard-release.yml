@@ -1,0 +1,91 @@
+name: Keyboard release APKs
+
+on:
+  push:
+    branches:
+      - build/keyboard-release
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.41.9'
+          channel: stable
+      - name: Generate IR database
+        run: python3 tools/build_ir_db.py
+      - name: Resolve packages
+        run: flutter pub get
+      - name: Configure Maven Central mirror
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/maven-central-mirror.gradle <<'GRADLE'
+          import org.gradle.api.initialization.resolve.RepositoriesMode
+
+          def central = 'https://maven-central.storage-download.googleapis.com/maven2'
+          gradle.beforeSettings { settings ->
+              settings.dependencyResolutionManagement.repositories {
+                  maven { url = uri(central) }
+              }
+              settings.pluginManagement.repositories {
+                  maven { url = uri(central) }
+                  google()
+                  gradlePluginPortal()
+              }
+          }
+          gradle.settingsEvaluated { settings ->
+              def resolution = settings.dependencyResolutionManagement
+              if (resolution.repositoriesMode.get() == RepositoriesMode.PREFER_PROJECT) {
+                  gradle.beforeProject { project ->
+                      project.repositories.maven { url = uri(central) }
+                  }
+              }
+          }
+          GRADLE
+      - name: Test keyboard bindings
+        run: flutter test test/remote_keyboard_binding_test.dart test/localization_catalog_test.dart
+      - name: Generate temporary signing key
+        run: |
+          key_password="$(openssl rand -hex 24)"
+          echo "::add-mask::$key_password"
+          keytool -genkeypair -noprompt -storetype PKCS12 \
+            -keystore "$RUNNER_TEMP/keyboard-release.p12" -storepass "$key_password" \
+            -alias keyboard-release -keyalg RSA -keysize 2048 -validity 3650 \
+            -dname "CN=IR Blaster CI Release Test"
+          cat > android/app/key.properties <<PROPERTIES
+          storeFile=$RUNNER_TEMP/keyboard-release.p12
+          storePassword=$key_password
+          keyAlias=keyboard-release
+          keyPassword=$key_password
+          PROPERTIES
+      - name: Build optimized release APKs
+        run: flutter build apk --release --split-per-abi --no-pub
+      - name: Verify APK signatures, ABIs and release manifests
+        run: |
+          build_tools="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n 1)"
+          for abi in armeabi-v7a arm64-v8a x86_64; do
+            apk="build/app/outputs/flutter-apk/app-$abi-release.apk"
+            "$build_tools/apksigner" verify --print-certs "$apk"
+            badging="$("$build_tools/aapt" dump badging "$apk")"
+            if [[ "$badging" == *application-debuggable* ]]; then
+              echo "Debuggable APK for $abi"
+              exit 1
+            fi
+            flutter_abi="$(unzip -Z -1 "$apk" | awk -F / '$1 == "lib" && $3 == "libflutter.so" { print $2 }')"
+            test "$flutter_abi" = "$abi"
+            wc -c "$apk"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ir-blaster-keyboard-release-apks
+          path: build/app/outputs/flutter-apk/app-*-release.apk
+          if-no-files-found: error
