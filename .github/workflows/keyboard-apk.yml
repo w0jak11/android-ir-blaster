@@ -19,7 +19,7 @@ jobs:
           java-version: '17'
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.44.4'
+          flutter-version: '3.41.9'
           channel: stable
       - name: Generate IR database
         run: python3 tools/build_ir_db.py

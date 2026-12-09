@@ -34,7 +34,7 @@ Future<bool> editKeyboardBinding(
   BuildContext context,
   List<IRButton> buttons,
   IRButton button,
-)) async {
+) async {
   final String buttonId = button.id;
   final result = await showDialog<({KeyboardBinding? binding})>(
     context: context,
