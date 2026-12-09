@@ -7,6 +7,7 @@ import 'package:irblaster_controller/l10n/app_localizations.dart';
 import 'package:irblaster_controller/state/last_action_strip.dart';
 import 'package:irblaster_controller/utils/ir.dart';
 import 'package:irblaster_controller/utils/remote.dart';
+import 'package:irblaster_controller/utils/remote_grid_layout.dart';
 import 'package:irblaster_controller/widgets/keyboard_binding_tile.dart';
 import 'package:irblaster_controller/widgets/remote_view.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -94,72 +95,107 @@ void main() {
     );
   });
 
-  testWidgets('remote sends once per press and ignores keys behind dialogs',
-      (tester) async {
-    SharedPreferences.setMockInitialValues({});
-    var sends = 0;
-    final messenger =
-        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
-    messenger.setMockMethodCallHandler(platform, (call) async {
-      if (call.method == 'performHaptic') return true;
-      if (call.method == 'transmitRaw') {
-        sends++;
-        return true;
-      }
-      return {'hasInternal': true};
-    });
-    addTearDown(() => messenger.setMockMethodCallHandler(platform, null));
+  for (final layout in ['compact', 'comfort', 'custom']) {
+    testWidgets('$layout remote shows the pressed key and sends once',
+        (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      var sends = 0;
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(platform, (call) async {
+        if (call.method == 'performHaptic') return true;
+        if (call.method == 'transmitRaw') {
+          sends++;
+          return true;
+        }
+        return {'hasInternal': true};
+      });
+      addTearDown(() => messenger.setMockMethodCallHandler(platform, null));
 
-    final remote = Remote(
-      name: 'TV',
-      buttons: [
-        power.copyWith(keyboardBinding: binding),
-        power.copyWith(
-          id: 'arrow',
-          keyboardBinding: (
-            usbHidUsage: PhysicalKeyboardKey.arrowUp.usbHidUsage,
-            label: 'Arrow Up',
+      final remote = Remote(
+        name: 'TV',
+        useNewStyle: layout == 'comfort',
+        gridLayout: layout == 'custom'
+            ? RemoteGridLayout(columns: 2, cells: ['power', 'arrow'])
+            : null,
+        buttons: [
+          power.copyWith(keyboardBinding: binding),
+          power.copyWith(
+            id: 'arrow',
+            image: 'Up',
+            keyboardBinding: (
+              usbHidUsage: PhysicalKeyboardKey.arrowUp.usbHidUsage,
+              label: 'Arrow Up',
+            ),
           ),
-        ),
-      ],
-    );
-    await tester.pumpWidget(app(RemoteView(remote: remote)));
-    await tester.pumpAndSettle();
-    final context = tester.element(find.byType(RemoteView));
-    final routeFocus = FocusScope.of(context);
-    routeFocus.requestScopeFocus();
-    await tester.pump();
-    expect(routeFocus.hasPrimaryFocus, isTrue);
+        ],
+      );
+      await tester.pumpWidget(app(RemoteView(remote: remote)));
+      await tester.pumpAndSettle();
+      final context = tester.element(find.byType(RemoteView));
+      final routeFocus = FocusScope.of(context);
+      routeFocus.requestScopeFocus();
+      await tester.pump();
+      expect(routeFocus.hasPrimaryFocus, isTrue);
 
-    await tester.sendKeyEvent(LogicalKeyboardKey.keyB);
-    expect(sends, 0);
+      double scaleOf(String label) {
+        final animation = find.ancestor(
+          of: find.text(label),
+          matching: find.byType(AnimatedScale),
+        );
+        return tester.widget<AnimatedScale>(animation).scale;
+      }
 
-    const logical = LogicalKeyboardKey.keyQ;
-    const physical = PhysicalKeyboardKey.keyA;
-    await tester.sendKeyDownEvent(logical, physicalKey: physical);
-    await tester.sendKeyRepeatEvent(logical, physicalKey: physical);
-    await tester.sendKeyUpEvent(logical, physicalKey: physical);
-    await tester.pumpAndSettle();
-    expect(sends, 1);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyB);
+      await tester.pump();
+      expect(sends, 0);
+      expect(scaleOf('Power'), 1);
 
-    showDialog<void>(
-      context: context,
-      builder: (_) => const AlertDialog(title: Text('Dialog')),
-    );
-    await tester.pumpAndSettle();
-    await tester.sendKeyEvent(logical, physicalKey: physical);
-    await tester.pumpAndSettle();
-    expect(sends, 1);
+      const logical = LogicalKeyboardKey.keyQ;
+      const physical = PhysicalKeyboardKey.keyA;
+      await tester.sendKeyDownEvent(logical, physicalKey: physical);
+      await tester.sendKeyRepeatEvent(logical, physicalKey: physical);
+      await tester.sendKeyUpEvent(logical, physicalKey: physical);
+      await tester.pump();
+      expect(sends, 1);
+      final pressedScale = scaleOf('Power');
+      expect(pressedScale, lessThan(1));
+      expect(scaleOf('Up'), 1);
 
-    Navigator.of(context).pop();
-    await tester.pumpAndSettle();
-    await tester.sendKeyEvent(logical, physicalKey: physical);
-    await tester.pumpAndSettle();
-    expect(sends, 2);
+      await tester.pumpAndSettle(const Duration(milliseconds: 200));
+      expect(scaleOf('Power'), 1);
 
-    pressDirectionalKey();
-    await tester.pumpAndSettle();
-    expect(sends, 3);
-    clearLastAction();
-  });
+      final touch = await tester.startGesture(
+        tester.getCenter(find.text('Power')),
+      );
+      await tester.pump(const Duration(milliseconds: 120));
+      expect(scaleOf('Power'), pressedScale);
+      await touch.cancel();
+      await tester.pumpAndSettle();
+      expect(scaleOf('Power'), 1);
+
+      showDialog<void>(
+        context: context,
+        builder: (_) => const AlertDialog(title: Text('Dialog')),
+      );
+      await tester.pumpAndSettle();
+      await tester.sendKeyEvent(logical, physicalKey: physical);
+      await tester.pumpAndSettle();
+      expect(sends, 1);
+
+      Navigator.of(context).pop();
+      await tester.pumpAndSettle();
+      await tester.sendKeyEvent(logical, physicalKey: physical);
+      await tester.pumpAndSettle();
+      expect(sends, 2);
+
+      pressDirectionalKey();
+      await tester.pump();
+      expect(sends, 3);
+      expect(scaleOf('Up'), lessThan(1));
+      await tester.pumpAndSettle(const Duration(milliseconds: 200));
+      expect(scaleOf('Up'), 1);
+      clearLastAction();
+    });
+  }
 }
