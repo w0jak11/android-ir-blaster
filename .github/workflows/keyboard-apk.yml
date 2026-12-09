@@ -29,20 +29,25 @@ jobs:
         run: |
           mkdir -p ~/.gradle/init.d
           cat > ~/.gradle/init.d/maven-central-mirror.gradle <<'GRADLE'
+          import org.gradle.api.initialization.resolve.RepositoriesMode
+
           def central = 'https://maven-central.storage-download.googleapis.com/maven2'
           gradle.beforeSettings { settings ->
+              settings.dependencyResolutionManagement.repositories {
+                  maven { url = uri(central) }
+              }
               settings.pluginManagement.repositories {
                   maven { url = uri(central) }
                   google()
                   gradlePluginPortal()
               }
           }
-          gradle.beforeProject { project ->
-              project.repositories {
-                  maven { url = uri(central) }
-              }
-              project.buildscript.repositories {
-                  maven { url = uri(central) }
+          gradle.settingsEvaluated { settings ->
+              def resolution = settings.dependencyResolutionManagement
+              if (resolution.repositoriesMode.get() == RepositoriesMode.PREFER_PROJECT) {
+                  gradle.beforeProject { project ->
+                      project.repositories.maven { url = uri(central) }
+                  }
               }
           }
           GRADLE
